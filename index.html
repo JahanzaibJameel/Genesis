@@ -143,7 +143,21 @@
   }
   </script>
 
-    <script type="module" src="script.js"></script>
+    <script>
+        if (window.location.protocol === 'file:') {
+            document.getElementById('fallback-title').textContent = 'Run this page from a local server';
+            document.getElementById('fallback-text').textContent =
+                'Browsers block the 3D modules when this file is opened directly. Open a terminal in this folder, run "python -m http.server 8000", then visit http://localhost:8000/index.html.';
+            document.getElementById('fallback').classList.add('visible');
+            document.getElementById('loader').classList.add('hidden');
+        } else {
+            const app = document.createElement('script');
+            app.type = 'module';
+            app.src = 'script.js';
+            document.body.append(app);
+        }
+    </script>
+    <script src="script.js"></script>
 </body>
 
 </html>
