@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#02020a" />
+    <meta name="description"
+        content="Genesis — a scroll-driven cinematic WebGL journey through morphing particle formations." />
+    <title>Genesis — A Cinematic 3D Journey</title>
+    <link rel="preload" href="style.css" as="style" />
+    <link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#summary">Skip animation</a>
+
+    <div id="loader" role="status" aria-live="polite" aria-atomic="true">
+        <div class="l-title">Genesis</div>
+        <div class="l-bar" aria-hidden="true"><i id="loader-bar"></i></div>
+        <div class="l-pct" id="loader-pct">0%</div>
+        <div class="l-sub" id="loader-sub">Initialising</div>
+    </div>
+
+    <div id="fallback" role="alert">
+        <div class="f-inner">
+            <h2 id="fallback-title">Simplified experience</h2>
+            <p id="fallback-text">
+                This device couldn’t start the 3D scene, so you’re seeing a text version of the journey.
+                Scroll to continue reading.
+            </p>
+        </div>
+    </div>
+
+    <div id="notice" role="status" aria-live="polite">Graphics context lost — recovering…</div>
+
+    <div id="canvas-container" aria-hidden="true"></div>
+
+    <div id="overlay">
+        <main id="experience">
+            <h1 class="sr-only">Genesis — a cinematic 3D journey through four stages of transformation</h1>
+
+            <section class="act" aria-labelledby="act-1-title">
+                <div class="rule" aria-hidden="true"></div>
+                <h2 id="act-1-title">Genesis</h2>
+                <p class="act-sub">Scroll to begin</p>
+            </section>
+
+            <section class="act" aria-labelledby="act-2-title">
+                <div class="rule" aria-hidden="true"></div>
+                <h2 id="act-2-title">Transformation</h2>
+                <p class="act-sub">Form gives way to structure</p>
+            </section>
+
+            <section class="act" aria-labelledby="act-3-title">
+                <div class="rule" aria-hidden="true"></div>
+                <h2 id="act-3-title">Resonance</h2>
+                <p class="act-sub">Every particle finds its place</p>
+            </section>
+
+            <section class="act" aria-labelledby="act-4-title">
+                <div class="rule" aria-hidden="true"></div>
+                <h2 id="act-4-title">Infinity</h2>
+                <p class="act-sub">Return to the beginning</p>
+            </section>
+        </main>
+    </div>
+
+    <div id="chapter" aria-hidden="true">
+        <span id="ch-index">01</span>
+        <span class="dot"></span>
+        <span class="name" id="ch-name">Genesis</span>
+    </div>
+
+    <div class="corner-mark tl" aria-hidden="true">GENESIS / 001</div>
+    <div class="corner-mark tr" aria-hidden="true">WEBGL — GLSL</div>
+    <div class="corner-mark bl" aria-hidden="true"><span id="stat-quality">HIGH</span> · <span id="stat-fps">60</span>
+        FPS</div>
+    <div class="corner-mark br" aria-hidden="true">T+<span id="stat-tc">00:00:00</span></div>
+
+    <div class="hint" id="hint" aria-hidden="true">Scroll to explore</div>
+
+    <div id="progress-track" role="progressbar" aria-label="Journey progress" aria-valuemin="0" aria-valuemax="100"
+        aria-valuenow="0">
+        <div id="progress-fill"></div>
+    </div>
+
+    <button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false">
+        Reduce motion
+    </button>
+
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <div id="scroll-driver" aria-hidden="true"></div>
+
+    <section id="summary" aria-labelledby="summary-title">
+        <div class="s-inner">
+            <h2 id="summary-title">Genesis — text version</h2>
+            <p>
+                This page presents a scroll-driven visual journey in four stages. The animation is
+                decorative; the complete content is below.
+            </p>
+
+            <h3>01 — Genesis</h3>
+            <p>A sphere of light forms. Scroll to begin the journey.</p>
+
+            <h3>02 — Transformation</h3>
+            <p>Form gives way to structure. The sphere unwinds into an interwoven knot.</p>
+
+            <h3>03 — Resonance</h3>
+            <p>Every particle finds its place, settling into a spiral galaxy of three arms.</p>
+
+            <h3>04 — Infinity</h3>
+            <p>Return to the beginning — the form resolves into an endless ribbon.</p>
+
+            <a class="s-back" href="#experience">Back to the journey</a>
+        </div>
+    </section>
+
+    <noscript>
+        <div class="ns-wrap">
+            <div>
+                <strong>JavaScript is disabled.</strong><br />
+                This experience needs JavaScript for its 3D visuals.<br />
+                The story: Genesis → Transformation → Resonance → Infinity.
+            </div>
+        </div>
+    </noscript>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js + addons -->
+    <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
