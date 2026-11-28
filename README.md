@@ -102,24 +102,9 @@ Each transition features a **radial burst effect** — individual particles move
 
 ## 🚀 Quick Start
 
-### Option 1: Open Directly
+### Run a Local Server
 
-Download `genesis.html` and open it in your browser.
-
-```bash
-# macOS
-open genesis.html
-
-# Linux
-xdg-open genesis.html
-
-# Windows
-start genesis.html
-```
-
-### Option 2: Run a Local Server (Recommended)
-
-Some browsers restrict ES module loading through `file://`. Running a local HTTP server avoids these restrictions.
+Because the experience uses ES modules, browsers block it when `index.html` is opened directly through `file://`. Run a local HTTP server from the project folder instead.
 
 **Python 3**
 
@@ -139,13 +124,13 @@ npx serve .
 php -S localhost:8000
 ```
 
-Open the following URL:
+Then open:
 
 ```text
-http://localhost:8000/genesis.html
+http://localhost:8000/index.html
 ```
 
-### Option 3: Deploy
+### Deploy
 
 Deploy the single HTML file to any static hosting provider.
 
@@ -659,19 +644,7 @@ Bloom intensity peaks around the morph midpoint and gradually settles, creating 
 
 ---
 
-## 📜 License
 
-**MIT License**
-
-Copyright (c) 2025
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-
----
 
 <div align="center">
 
