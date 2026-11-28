@@ -1,0 +1,591 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    background: #02020a;
+    color: #ffffff;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ─────────── A11Y UTILITIES ─────────── */
+.sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1.2rem;
+    z-index: 999;
+    background: #101433;
+    color: #fff;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+:focus-visible {
+    outline: 2px solid #8ab4ff;
+    outline-offset: 3px;
+}
+
+/* ─────────── STAGE ─────────── */
+#canvas-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(ellipse at center, #0a0a25 0%, #02020a 70%, #000000 100%);
+    animation: stageIn 2.4s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes stageIn {
+    to {
+        opacity: 1;
+    }
+}
+
+#canvas-container canvas {
+    display: block;
+}
+
+/* ─────────── OVERLAY ─────────── */
+#overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.act {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 2rem;
+}
+
+.act h2 {
+    font-size: clamp(2rem, 8.5vw, 7rem);
+    font-weight: 200;
+    letter-spacing: 0.30em;
+    text-transform: uppercase;
+    line-height: 1;
+    padding-left: 0.30em;
+    overflow: hidden;
+    perspective: 900px;
+    transform-style: preserve-3d;
+    color: #f4f7ff;
+    text-shadow: 0 0 46px rgba(96, 132, 255, 0.35), 0 2px 34px rgba(0, 0, 0, 0.65);
+}
+
+.act h2 span {
+    display: inline-block;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    transform-origin: 50% 100%;
+    opacity: 0;
+}
+
+.act-sub {
+    font-size: clamp(0.72rem, 1.25vw, 0.95rem);
+    font-weight: 400;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: #dfe4ff;
+    opacity: 0;
+    padding-left: 0.36em;
+    margin-top: 1.5rem;
+    text-shadow: 0 1px 22px rgba(0, 0, 0, 0.8);
+    will-change: transform, opacity;
+}
+
+.act .rule {
+    width: 1px;
+    height: 52px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+    margin-bottom: 1.6rem;
+    transform-origin: top center;
+    transform: scaleY(0);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+/* ─────────── SCROLL DRIVER ─────────── */
+#scroll-driver {
+    height: 800vh;
+    position: relative;
+    z-index: 20;
+}
+
+/* ─────────── HUD ─────────── */
+.hint {
+    position: fixed;
+    bottom: 2.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    font-size: 0.62rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    pointer-events: none;
+    padding-left: 0.45em;
+    white-space: nowrap;
+    opacity: 0;
+    will-change: opacity;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9);
+}
+
+.corner-mark {
+    position: fixed;
+    z-index: 30;
+    font-family: 'SF Mono', 'Courier New', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+    pointer-events: none;
+    padding-left: 0.32em;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+}
+
+.corner-mark.tl {
+    top: 1.8rem;
+    left: 2rem;
+}
+
+.corner-mark.tr {
+    top: 1.8rem;
+    right: 2rem;
+    text-align: right;
+}
+
+.corner-mark.bl {
+    bottom: 4.6rem;
+    left: 2rem;
+}
+
+.corner-mark.br {
+    bottom: 1.8rem;
+    right: 2rem;
+    text-align: right;
+}
+
+#chapter {
+    position: fixed;
+    top: 1.85rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-family: 'SF Mono', 'Courier New', monospace;
+    font-size: 0.56rem;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    pointer-events: none;
+    white-space: nowrap;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+}
+
+#chapter .dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+    opacity: 0.7;
+}
+
+#chapter .name {
+    color: #fff;
+}
+
+.motion-toggle {
+    position: fixed;
+    left: 2rem;
+    bottom: 1.7rem;
+    z-index: 60;
+    appearance: none;
+    background: rgba(10, 14, 38, 0.72);
+    color: #e8ecff;
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    border-radius: 999px;
+    padding: 0.55rem 1.05rem;
+    font-family: 'SF Mono', 'Courier New', monospace;
+    font-size: 0.56rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.motion-toggle:hover {
+    background: rgba(26, 34, 80, 0.85);
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+.motion-toggle[aria-pressed="true"] {
+    background: rgba(74, 158, 255, 0.22);
+    border-color: rgba(122, 176, 255, 0.85);
+    color: #ffffff;
+}
+
+@media (max-width: 900px) {
+    .corner-mark.bl {
+        display: none;
+    }
+
+    .motion-toggle {
+        left: 1.2rem;
+        bottom: 1.4rem;
+        font-size: 0.5rem;
+        padding: 0.5rem 0.85rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .corner-mark.br {
+        display: none;
+    }
+
+    .corner-mark {
+        font-size: 0.5rem;
+    }
+
+    .corner-mark.tl {
+        left: 1.2rem;
+    }
+
+    .corner-mark.tr {
+        right: 1.2rem;
+    }
+
+    #chapter {
+        font-size: 0.48rem;
+        letter-spacing: 0.26em;
+        gap: 0.5rem;
+    }
+}
+
+/* progress line */
+#progress-track {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.10);
+    z-index: 40;
+    pointer-events: none;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 100%;
+    transform-origin: 0% 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #4a9eff, #a855f7 55%, #ff6b9d);
+    box-shadow: 0 0 14px rgba(120, 150, 255, 0.75);
+    will-change: transform;
+}
+
+/* ─────────── LOADER ─────────── */
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #02020a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    transition: opacity 0.8s ease 0.1s, visibility 0.8s ease 0.1s;
+}
+
+#loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#loader .l-title {
+    font-size: clamp(1.4rem, 4vw, 2.4rem);
+    font-weight: 200;
+    letter-spacing: 0.5em;
+    padding-left: 0.5em;
+    text-transform: uppercase;
+}
+
+#loader .l-bar {
+    margin-top: 2rem;
+    width: min(280px, 58vw);
+    height: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+#loader .l-bar i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    transform-origin: 0% 50%;
+    transform: scaleX(0);
+    background: linear-gradient(90deg, #4a9eff, #a855f7 55%, #ff6b9d);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#loader .l-pct {
+    margin-top: 1rem;
+    font-family: 'SF Mono', 'Courier New', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    color: rgba(255, 255, 255, 0.75);
+    font-variant-numeric: tabular-nums;
+}
+
+#loader .l-sub {
+    margin-top: 0.9rem;
+    font-family: 'SF Mono', 'Courier New', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.48);
+    min-height: 1em;
+}
+
+/* ─────────── FALLBACK / NOTICE ─────────── */
+#fallback {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(60, 90, 200, 0.30) 0%, rgba(20, 20, 60, 0.55) 45%, #02020a 100%);
+}
+
+#fallback.visible {
+    display: flex;
+}
+
+#fallback .f-inner {
+    max-width: 34rem;
+}
+
+#fallback h2 {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-weight: 300;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+#fallback p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #dfe4ff;
+    letter-spacing: 0.04em;
+}
+
+#notice {
+    position: fixed;
+    top: 4.6rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    z-index: 80;
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    background: rgba(30, 20, 10, 0.9);
+    border: 1px solid rgba(255, 190, 90, 0.55);
+    color: #ffd9a0;
+    font-family: 'SF Mono', 'Courier New', monospace;
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#notice.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ─────────── NO-WEBGL LAYOUT ─────────── */
+body.no-webgl #canvas-container,
+body.no-webgl #scroll-driver,
+body.no-webgl .hint,
+body.no-webgl #chapter,
+body.no-webgl .corner-mark,
+body.no-webgl #progress-track {
+    display: none !important;
+}
+
+body.no-webgl {
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(60, 90, 200, 0.28) 0%, rgba(20, 20, 60, 0.5) 45%, #02020a 100%) fixed;
+}
+
+body.no-webgl #overlay {
+    position: relative;
+    inset: auto;
+}
+
+body.no-webgl .act {
+    position: relative;
+    inset: auto;
+    min-height: 100svh;
+    opacity: 1 !important;
+}
+
+body.no-webgl .act h2 span {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+body.no-webgl .act-sub {
+    opacity: 0.88 !important;
+    transform: none !important;
+}
+
+body.no-webgl .act .rule {
+    opacity: 1 !important;
+    transform: scaleY(1) !important;
+}
+
+/* ─────────── TEXT SUMMARY (skip-link target) ─────────── */
+#summary {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: none;
+    overflow-y: auto;
+    background: #02020a;
+    padding: clamp(2rem, 6vw, 5rem) 1.5rem;
+}
+
+#summary:target {
+    display: block;
+}
+
+#summary .s-inner {
+    max-width: 46rem;
+    margin: 0 auto;
+}
+
+#summary h2 {
+    font-size: clamp(1.3rem, 3.6vw, 2rem);
+    font-weight: 200;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}
+
+#summary h3 {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #8ab4ff;
+    margin: 2rem 0 0.6rem;
+}
+
+#summary p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #d7dcf5;
+    letter-spacing: 0.02em;
+}
+
+#summary a.s-back {
+    display: inline-block;
+    margin-top: 3rem;
+    font-family: 'SF Mono', 'Courier New', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 999px;
+    padding: 0.7rem 1.4rem;
+    text-decoration: none;
+}
+
+#summary a.s-back:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* ─────────── REDUCED MOTION CSS ─────────── */
+@media (prefers-reduced-motion: reduce) {
+    #canvas-container {
+        animation: none;
+        opacity: 1;
+    }
+
+    #loader {
+        transition: none;
+    }
+}
+
+/* ─────────── NOSCRIPT ─────────── */
+noscript .ns-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    background: #02020a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #dfe4ff;
+}
